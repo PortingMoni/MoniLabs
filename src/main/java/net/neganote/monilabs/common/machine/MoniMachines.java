@@ -765,6 +765,8 @@ public class MoniMachines {
                     holder -> new LargeLapotronicGeneratorMachine(holder, GTValues.EV))
             .recipeTypes(MoniRecipeTypes.LAPOTRONIC_GENERATOR_RECIPES)
             .recipeModifiers(LargeLapotronicGeneratorMachine::recipeModifier)
+            .rotationState(RotationState.ALL)
+            .generator(true)
             .regressWhenWaiting(false)
             .appearanceBlock(GTBlocks.CASING_TITANIUM_STABLE)
             .pattern(definition -> MultiblockPatternBuilder
@@ -785,10 +787,10 @@ public class MoniMachines {
                     .where('F', Predicates.frames(GTMaterials.Titanium))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_stable_titanium"),
-                    GTCEu.id("block/multiblock/generator/large_combustion_engine"))
+                    MoniLabs.id("block/overlay/machine/lapotronic_multi"))
             .tooltips(Component.translatable("tooltip.monilabs.large_lapotronic_generator.flavor"),
                     Component.translatable("gtceu.universal.tooltip.base_production_eut", V[EV]),
-                    Component.translatable("tooltip.monilabs.lapotronic_generator.quantum_flux_usage"),
+                    Component.translatable("tooltip.monilabs.lapotronic_generator.redstone_usage"),
                     Component.translatable("tooltip.monilabs.large_lapotronic_generator.primal_mana_usage"))
             .register();
 
@@ -796,7 +798,10 @@ public class MoniMachines {
             .multiblock("extreme_lapotronic_generator",
                     holder -> new LargeLapotronicGeneratorMachine(holder, GTValues.IV))
             .recipeTypes(MoniRecipeTypes.LAPOTRONIC_GENERATOR_RECIPES)
-            .recipeModifiers(LargeLapotronicGeneratorMachine::recipeModifier) // Here too
+            .recipeModifiers(LargeLapotronicGeneratorMachine::recipeModifier)
+            .rotationState(RotationState.ALL)
+            .generator(true)
+            .regressWhenWaiting(false)
             .appearanceBlock(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
             .pattern(definition -> MultiblockPatternBuilder
                     .start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.RIGHT)
@@ -816,10 +821,10 @@ public class MoniMachines {
                     .where('F', Predicates.frames(GTMaterials.TungstenSteel))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
-                    GTCEu.id("block/multiblock/generator/large_combustion_engine"))
+                    MoniLabs.id("block/overlay/machine/lapotronic_multi"))
             .tooltips(Component.translatable("tooltip.monilabs.extreme_lapotronic_generator.flavor"),
                     Component.translatable("gtceu.universal.tooltip.base_production_eut", V[IV]),
-                    Component.translatable("tooltip.monilabs.lapotronic_generator.quantum_flux_usage"),
+                    Component.translatable("tooltip.monilabs.lapotronic_generator.redstone_usage"),
                     Component.translatable("tooltip.monilabs.extreme_lapotronic_generator.primal_mana_usage"))
             .register();
 
@@ -891,9 +896,9 @@ public class MoniMachines {
                         .langValue("%s %s Generator %s".formatted(GTValues.VLVH[tier],
                                 FormattingUtil.toEnglishName(name), GTValues.VLVT[tier]))
                         .rotationState(RotationState.ALL).recipeType(recipeType)
-                        .recipeModifier(SimpleGeneratorMachine::recipeModifier, true)
+                        .recipeModifier(MoniRecipeModifiers.SIMPLE_LAPOGEN_OC, true)
                         .addOutputLimit(ItemRecipeCapability.CAP, 0).addOutputLimit(FluidRecipeCapability.CAP, 0)
-                        .simpleGeneratorModel(MoniLabs.id("block/generators/" + name))
+                        .simpleGeneratorModel(MoniLabs.id("block/overlay/machine/" + name))
                         .tooltips(workableTiered(tier, V[tier], V[tier] * 64L, recipeType, 0, false))
                         .register(),
                 tiers);
