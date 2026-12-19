@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.item.component.IMaterialPartItem;
 import com.gregtechceu.gtceu.common.item.behavior.TurbineRotorBehaviour;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -33,12 +34,12 @@ public interface IMaterialPartItemMixin {
         if (!(current instanceof TurbineRotorBehaviour)) {
             int maxDurability = this.getPartMaxDurability(stack);
             int damage = this.getPartDamage(stack);
-            tooltipComponents.add(Component.translatable("metaitem.tool.tooltip.durability",
+            tooltipComponents.add(Component.translatable("item.gtceu.turbine_rotor.tooltip.durability",
                     maxDurability - damage, maxDurability));
         }
 
-        tooltipComponents.add(Component.translatable("metaitem.tool.tooltip.primary_material",
-                material.getLocalizedName()));
+        tooltipComponents.add(Component.translatable("item.gtceu.turbine_rotor.tooltip.primary_material",
+                material.getLocalizedName().withStyle(ChatFormatting.YELLOW)));
     }
 
     @Shadow

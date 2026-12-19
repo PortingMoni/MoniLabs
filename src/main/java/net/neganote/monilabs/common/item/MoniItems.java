@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.item.IComponentItem;
 import com.gregtechceu.gtceu.api.item.component.IItemComponent;
 import com.gregtechceu.gtceu.common.item.behavior.CoverPlaceBehavior;
 import com.gregtechceu.gtceu.common.item.behavior.TooltipBehavior;
+import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -55,8 +56,8 @@ public class MoniItems {
             .lang("MAX Conveyor Module")
             .onRegister(attach(new CoverPlaceBehavior(MoniCovers.MAX_CONVEYOR_MODULE)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtceu.conveyor.module.tooltip"));
-                lines.add(Component.translatable("gtceu.universal.tooltip.item_transfer_rate_stacks", 16));
+                lines.tooltip(Component.translatable("item.gtceu.conveyor_module.tooltip"));
+                lines.tooltip(GTCommonComponents.Tooltips.itemTransferRate(16 * 64));
             })))
             .register();
 
@@ -65,8 +66,8 @@ public class MoniItems {
             .lang("MAX Robot Arm")
             .onRegister(attach(new CoverPlaceBehavior(MoniCovers.MAX_ROBOT_ARM)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtceu.robot.arm.tooltip"));
-                lines.add(Component.translatable("gtceu.universal.tooltip.item_transfer_rate_stacks", 16));
+                lines.tooltip(Component.translatable("item.gtceu.robot_arm.tooltip"));
+                lines.tooltip(GTCommonComponents.Tooltips.itemTransferRate(16 * 64));
             })))
             .register();
 
@@ -75,9 +76,8 @@ public class MoniItems {
             .lang("MAX Electric Pump")
             .onRegister(attach(new CoverPlaceBehavior(MoniCovers.MAX_ELECTRIC_PUMP)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtceu.electric.pump.tooltip"));
-                lines.add(Component.translatable("gtceu.universal.tooltip.fluid_transfer_rate",
-                        1280 * 64 * 64 * 4 / 20));
+                lines.tooltip(Component.translatable("item.gtceu.electric_pump.tooltip"));
+                lines.tooltip(GTCommonComponents.Tooltips.fluidTransferRate(1280 * 64 * 64 * 4 / 20));
             })))
             .register();
 
@@ -86,9 +86,8 @@ public class MoniItems {
             .lang("MAX Fluid Regulator")
             .onRegister(attach(new CoverPlaceBehavior(MoniCovers.MAX_FLUID_REGULATOR)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.gtceu.fluid.regulator.tooltip"));
-                lines.add(Component.translatable("gtceu.universal.tooltip.fluid_transfer_rate",
-                        1280 * 64 * 64 * 4 / 20));
+                lines.tooltip(Component.translatable("item.gtceu.fluid_regulator.tooltip"));
+                lines.tooltip(GTCommonComponents.Tooltips.fluidTransferRate(1280 * 64 * 64 * 4 / 20));
             })))
             .register();
 

@@ -30,8 +30,11 @@ import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.LaserHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ParallelHatchPartMachine;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.CustomTooltipProvider;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -60,7 +63,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
@@ -107,7 +109,7 @@ public class MoniMachines {
         };
     }
 
-    public static final BiConsumer<ItemStack, List<Component>> PRISMATIC_TOOLTIPS = (stack, list) -> {
+    public static final CustomTooltipProvider<ItemStack> PRISMATIC_TOOLTIPS = (stack, level, list) -> {
         list.add(
                 Component.translatable("monilabs.tooltip.prismatic.0",
                         Component.translatable("monilabs.tooltip.prismatic.rainbow")
@@ -118,7 +120,7 @@ public class MoniMachines {
                 Component.translatable("monilabs.tooltip.prismatic.2"));
     };
 
-    public static final BiConsumer<ItemStack, List<Component>> CREATIVE_ENERGY_MULTI_TOOLTIPS = (stack, list) -> {
+    public static final CustomTooltipProvider<ItemStack> CREATIVE_ENERGY_MULTI_TOOLTIPS = (stack, level, list) -> {
         list.add(
                 Component.translatable("monilabs.tooltip.creative_energy_multi_description.0",
                         Component.translatable("monilabs.tooltip.universe_lerp")
@@ -126,7 +128,7 @@ public class MoniMachines {
         list.add(
                 Component.translatable("monilabs.tooltip.creative_energy_multi_description.1"));
     };
-    public static final BiConsumer<ItemStack, List<Component>> SCULK_VAT_TOOLTIPS = (stack, list) -> {
+    public static final CustomTooltipProvider<ItemStack> SCULK_VAT_TOOLTIPS = (stack, level, list) -> {
         list.add(
                 Component.translatable("monilabs.tooltip.sculk_vat_description.0",
                         Component.translatable("monilabs.tooltip.sculk_lerp")
@@ -134,7 +136,7 @@ public class MoniMachines {
         list.add(
                 Component.translatable("monilabs.tooltip.sculk_vat_description.1"));
     };
-    public static final BiConsumer<ItemStack, List<Component>> CREATIVE_DATA_MULTI_TOOLTIPS = (stack, list) -> {
+    public static final CustomTooltipProvider<ItemStack> CREATIVE_DATA_MULTI_TOOLTIPS = (stack, level, list) -> {
         list.add(
                 Component.translatable("monilabs.tooltip.creative_data_multi_description.0",
                         Component.translatable("monilabs.tooltip.universe_lerp")
@@ -143,7 +145,7 @@ public class MoniMachines {
                 Component.translatable("monilabs.tooltip.creative_data_multi_description.1"));
     };
 
-    public static final BiConsumer<ItemStack, List<Component>> BASIC_MICROVERSE_PROJECTOR_TOOLTIPS = (stack, list) -> {
+    public static final CustomTooltipProvider<ItemStack> BASIC_MICROVERSE_PROJECTOR_TOOLTIPS = (stack, level, list) -> {
         list.add(
                 Component.translatable("tooltip.monilabs.basic_microverse_projector.description.0",
                         Component.translatable("monilabs.tooltip.microverses.space_gradient")
@@ -160,8 +162,7 @@ public class MoniMachines {
         }
     };
 
-    public static final BiConsumer<ItemStack, List<Component>> ADVANCED_MICROVERSE_PROJECTOR_TOOLTIPS = (stack,
-                                                                                                         list) -> {
+    public static final CustomTooltipProvider<ItemStack> ADVANCED_MICROVERSE_PROJECTOR_TOOLTIPS = (stack, level, list) -> {
         list.add(
                 Component.translatable("tooltip.monilabs.advanced_microverse_projector.description.0",
                         Component.translatable("monilabs.tooltip.microverses.space_gradient")
@@ -172,7 +173,7 @@ public class MoniMachines {
                 Component.translatable("tooltip.monilabs.advanced_microverse_projector.description.2"));
     };
 
-    public static final BiConsumer<ItemStack, List<Component>> ELITE_MICROVERSE_PROJECTOR_TOOLTIPS = (stack, list) -> {
+    public static final CustomTooltipProvider<ItemStack> ELITE_MICROVERSE_PROJECTOR_TOOLTIPS = (stack, level, list) -> {
         list.add(
                 Component.translatable("tooltip.monilabs.elite_microverse_projector.description.0",
                         Component.translatable("monilabs.tooltip.microverses.space_gradient")
@@ -184,8 +185,7 @@ public class MoniMachines {
         list.add(
                 Component.translatable("tooltip.monilabs.elite_microverse_projector.description.2"));
     };
-    public static final BiConsumer<ItemStack, List<Component>> HYPERBOLIC_MICROVERSE_PROJECTOR_TOOLTIPS = (stack,
-                                                                                                           list) -> {
+    public static final CustomTooltipProvider<ItemStack> HYPERBOLIC_MICROVERSE_PROJECTOR_TOOLTIPS = (stack, level, list) -> {
         list.add(
                 Component.translatable("monilabs.tooltip.hyper_desc",
                         Component.translatable("monilabs.tooltip.microverses.space_gradient")
@@ -193,7 +193,7 @@ public class MoniMachines {
         list.add(
                 Component.translatable("tooltip.monilabs.hyperbolic_microverse_projector.description.1"));
         list.add(
-                Component.translatable("gtceu.multiblock.parallelizable.tooltip"));
+                GTCommonComponents.CAN_PARALLEL);
         list.add(
                 Component.translatable("tooltip.monilabs.hyperbolic_microverse_projector.description.2"));
     };
@@ -214,7 +214,7 @@ public class MoniMachines {
                             MoniLabs.id("block/machines/parallel_hatch_mk" + (tier - 4)))
                             .andThen((ctx, prov, model) -> model.addReplaceableTextures("bottom", "top", "side")))
                     .tooltips(Component.translatable("gtceu.machine.parallel_hatch_mk" + tier + ".tooltip"),
-                            Component.translatable("gtceu.part_sharing.disabled"))
+                            GTCommonComponents.PART_SHARING_DISABLED)
                     .register(),
             UHV, UEV);
 
@@ -237,7 +237,7 @@ public class MoniMachines {
             .machine("chroma_sensor_hatch", ChromaSensorHatchPartMachine::new)
             .langValue("Chroma Sensor Hatch")
             .rotationState(RotationState.ALL)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("monilabs.tooltip.chroma_sensor_hatch.0"),
                     Component.translatable("monilabs.tooltip.chroma_sensor_hatch.1"),
                     Component.translatable("monilabs.tooltip.chroma_sensor_hatch.2"))
@@ -251,7 +251,7 @@ public class MoniMachines {
             .machine("advanced_chroma_sensor_hatch", AdvancedChromaSensorHatchPartMachine::new)
             .langValue("Advanced Chroma Sensor Hatch")
             .rotationState(RotationState.ALL)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("monilabs.tooltip.advanced_chroma_sensor_hatch.0"),
                     Component.translatable("monilabs.tooltip.advanced_chroma_sensor_hatch.1"))
             .modelProperty(RenderColor.COLOR_PROPERTY, RenderColor.NONE)
@@ -264,7 +264,7 @@ public class MoniMachines {
             .machine("sculk_xp_draining_hatch", SculkExperienceDrainingHatchPartMachine::new)
             .langValue("Sculk XP Draining Hatch")
             .rotationState(RotationState.ALL)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("tooltip.monilabs.xp_draining_hatch.0"),
                     Component.translatable("tooltip.monilabs.xp_draining_hatch.1"),
                     Component.translatable("tooltip.monilabs.xp_draining_hatch.2"))
@@ -278,7 +278,7 @@ public class MoniMachines {
             .langValue("Sculk XP Sensor Hatch")
             .rotationState(RotationState.ALL)
 
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("tooltip.monilabs.xp_sensor_hatch.0"),
                     Component.translatable("tooltip.monilabs.xp_sensor_hatch.1"))
             .tier(GTValues.ZPM)
@@ -291,7 +291,7 @@ public class MoniMachines {
             .machine("advanced_sculk_xp_sensor_hatch", AdvancedSculkExperienceSensorHatchPartMachine::new)
             .langValue("Advanced Sculk XP Sensor Hatch")
             .rotationState(RotationState.ALL)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("tooltip.monilabs.xp_sensor_hatch.0"),
                     Component.translatable("tooltip.monilabs.advanced_sensor_hatch"))
             .tier(GTValues.ZPM)
@@ -304,7 +304,7 @@ public class MoniMachines {
             .machine("microverse_stability_sensor_hatch", MicroverseStabilitySensorHatchPartMachine::new)
             .langValue("Microverse Stability Sensor Hatch")
             .rotationState(RotationState.ALL)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("tooltip.monilabs.microverse_stability_hatch.0"),
                     Component.translatable("tooltip.monilabs.microverse_stability_hatch.1"))
             .tier(GTValues.HV)
@@ -318,7 +318,7 @@ public class MoniMachines {
                     AdvancedMicroverseStabilitySensorHatchPartMachine::new)
             .langValue("Advanced Microverse Stability Sensor Hatch")
             .rotationState(RotationState.ALL)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("tooltip.monilabs.microverse_stability_hatch.0"),
                     Component.translatable("tooltip.monilabs.advanced_sensor_hatch"))
             .tier(GTValues.HV)
@@ -331,15 +331,15 @@ public class MoniMachines {
             .machine("microverse_type_sensor_hatch", MicroverseTypeSensorHatchPartMachine::new)
             .langValue("Microverse Type Sensor Hatch")
             .rotationState(RotationState.ALL)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("tooltip.monilabs.microverse_type_hatch.0"),
                     Component.translatable("tooltip.monilabs.microverse_type_hatch.1"),
                     Component.translatable("tooltip.monilabs.microverse_type_hatch.2"),
                     Component.translatable("tooltip.monilabs.microverse_type_hatch.3"),
                     Component.translatable("tooltip.monilabs.microverse_type_hatch.4"),
                     Component.translatable("tooltip.monilabs.microverse_type_hatch.5"))
-            .conditionalTooltip(Component.translatable("tooltip.monilabs.microverse_type_hatch.hostile"),
-                    MoniConfig.INSTANCE.values.hostileMicroverseTooltip)
+            .tooltip(t -> t.conditionalTooltip(stack -> MoniConfig.INSTANCE.values.hostileMicroverseTooltip,
+                    Component.translatable("tooltip.monilabs.microverse_type_hatch.hostile")))
             .tier(GTValues.HV)
             .modelProperty(Microverse.MICROVERSE_TYPE, Microverse.NONE)
             .modelProperty(IS_FORMED, false)
@@ -350,7 +350,7 @@ public class MoniMachines {
             .machine("advanced_microverse_type_sensor_hatch", AdvancedMicroverseTypeSensorHatchPartMachine::new)
             .langValue("Advanced Microverse Type Sensor Hatch")
             .rotationState(RotationState.ALL)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"),
+            .tooltips(GTCommonComponents.PART_SHARING_DISABLED,
                     Component.translatable("tooltip.monilabs.advanced_microverse_type_hatch.0"),
                     Component.translatable("tooltip.monilabs.advanced_microverse_type_hatch.1"))
             .tier(GTValues.HV)
@@ -403,7 +403,7 @@ public class MoniMachines {
                     .where('F', Predicates.frames(GTMaterials.Neutronium))
                     .where('#', Predicates.any())
                     .build())
-            .tooltipBuilder(PRISMATIC_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider(PRISMATIC_TOOLTIPS))
             .additionalDisplay(MoniMachines.currentColorDisplayInfo())
             .modelProperty(RecipeLogic.STATUS_PROPERTY, RecipeLogic.Status.IDLE)
             .model(GTMachineModels
@@ -446,7 +446,7 @@ public class MoniMachines {
                             MoniLabs.id("block/machines/projectors"))
                     .andThen(b -> b.addDynamicRenderer(
                             MoniDynamicRenderHelper::createMicroverseProjectorRender)))
-            .tooltipBuilder(BASIC_MICROVERSE_PROJECTOR_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider(BASIC_MICROVERSE_PROJECTOR_TOOLTIPS))
             .hasBER(true)
             .register();
 
@@ -486,7 +486,7 @@ public class MoniMachines {
                             MoniLabs.id("block/machines/projectors"))
                     .andThen(b -> b.addDynamicRenderer(
                             MoniDynamicRenderHelper::createMicroverseProjectorRender)))
-            .tooltipBuilder(ADVANCED_MICROVERSE_PROJECTOR_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider(ADVANCED_MICROVERSE_PROJECTOR_TOOLTIPS))
             .hasBER(true)
             .register();
 
@@ -539,7 +539,7 @@ public class MoniMachines {
                             MoniLabs.id("block/machines/projectors"))
                     .andThen(b -> b.addDynamicRenderer(
                             MoniDynamicRenderHelper::createMicroverseProjectorRender)))
-            .tooltipBuilder(ELITE_MICROVERSE_PROJECTOR_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider(ELITE_MICROVERSE_PROJECTOR_TOOLTIPS))
             .hasBER(true)
             .register();
 
@@ -599,7 +599,7 @@ public class MoniMachines {
                             MoniLabs.id("block/machines/projectors"))
                     .andThen(b -> b.addDynamicRenderer(
                             MoniDynamicRenderHelper::createMicroverseProjectorRender)))
-            .tooltipBuilder(HYPERBOLIC_MICROVERSE_PROJECTOR_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider(HYPERBOLIC_MICROVERSE_PROJECTOR_TOOLTIPS))
             .hasBER(true)
             .register();
 
@@ -664,7 +664,7 @@ public class MoniMachines {
                     GTCEu.id("block/multiblock/processing_array"))
                     .andThen(b -> b.addDynamicRenderer(
                             MoniDynamicRenderHelper::createCreativeEnergyRender)))
-            .tooltipBuilder(CREATIVE_ENERGY_MULTI_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider(CREATIVE_ENERGY_MULTI_TOOLTIPS))
             .register();
 
     public static MultiblockMachineDefinition CREATIVE_DATA_MULTI = REGISTRATE
@@ -715,7 +715,7 @@ public class MoniMachines {
                     GTCEu.id("block/multiblock/processing_array"))
                     .andThen(b -> b.addDynamicRenderer(
                             MoniDynamicRenderHelper::createCreativeDataRender)))
-            .tooltipBuilder(CREATIVE_DATA_MULTI_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider(CREATIVE_DATA_MULTI_TOOLTIPS))
             .register();
 
     public static MultiblockMachineDefinition SCULK_VAT = REGISTRATE
@@ -757,7 +757,7 @@ public class MoniMachines {
                             () -> MoniDynamicRenderHelper.createSculkVatRender(0.125f,
                                     List.of(RelativeDirection.BACK, RelativeDirection.FRONT, RelativeDirection.LEFT,
                                             RelativeDirection.RIGHT)))))
-            .tooltipBuilder(SCULK_VAT_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider(SCULK_VAT_TOOLTIPS))
             .register();
 
     public static MultiblockMachineDefinition LARGE_LAPOTRONIC_GENERATOR = REGISTRATE
@@ -789,7 +789,8 @@ public class MoniMachines {
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_stable_titanium"),
                     MoniLabs.id("block/overlay/machine/lapotronic_multi"))
             .tooltips(Component.translatable("tooltip.monilabs.large_lapotronic_generator.flavor"),
-                    Component.translatable("gtceu.universal.tooltip.base_production_eut", V[EV]),
+                    Component.translatable("common.gtceu.tooltip.base_production",
+                            GTCommonComponents.euPerTick(V[EV]).withStyle(ChatFormatting.WHITE)),
                     Component.translatable("tooltip.monilabs.lapotronic_generator.redstone_usage"),
                     Component.translatable("tooltip.monilabs.large_lapotronic_generator.primal_mana_usage"))
             .register();
@@ -823,7 +824,8 @@ public class MoniMachines {
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
                     MoniLabs.id("block/overlay/machine/lapotronic_multi"))
             .tooltips(Component.translatable("tooltip.monilabs.extreme_lapotronic_generator.flavor"),
-                    Component.translatable("gtceu.universal.tooltip.base_production_eut", V[IV]),
+                    Component.translatable("common.gtceu.tooltip.base_production",
+                            GTCommonComponents.euPerTick(V[IV]).withStyle(ChatFormatting.WHITE)),
                     Component.translatable("tooltip.monilabs.lapotronic_generator.redstone_usage"),
                     Component.translatable("tooltip.monilabs.extreme_lapotronic_generator.primal_mana_usage"))
             .register();
@@ -838,16 +840,14 @@ public class MoniMachines {
                         .langValue(VNF[tier] + "§r " + FormattingUtil.formatNumbers(amperage) + "§eA§r Laser " +
                                 FormattingUtil.toEnglishName(name) + " Hatch")
                         .rotationState(RotationState.ALL)
-                        .tooltips(Component.translatable("gtceu.machine.laser_hatch." + name + ".tooltip"),
-                                Component.translatable("gtceu.machine.laser_hatch.both.tooltip"),
-                                Component.translatable("gtceu.universal.tooltip.voltage_" + (io == IN ? "in" : "out"),
-                                        FormattingUtil.formatNumbers(V[tierInner]), VNF[tierInner]),
-                                Component.translatable("gtceu.universal.tooltip.amperage_in", amperage),
-                                Component.translatable("gtceu.universal.tooltip.energy_storage_capacity",
-                                        FormattingUtil
-                                                .formatNumbers(
-                                                        EnergyHatchPartMachine.getHatchEnergyCapacity(tier, amperage))),
-                                Component.translatable("gtceu.part_sharing.disabled"))
+                        .tooltips(Component.translatable("machine.gtceu.laser_hatch." + name + ".tooltip"),
+                                Component.translatable("machine.gtceu.laser_hatch.both.tooltip")
+                                        .withStyle(ChatFormatting.RED),
+                                GTCommonComponents.Tooltips.voltage(io, tierInner),
+                                GTCommonComponents.Tooltips.amperage(IN, amperage),
+                                GTCommonComponents.Tooltips.energyCapacity(
+                                        EnergyHatchPartMachine.getHatchEnergyCapacity(tier, amperage)),
+                                GTCommonComponents.PART_SHARING_DISABLED)
                         .abilities(ability)
                         .modelProperty(IS_FORMED, false)
                         .overlayTieredHullModel(GTCEu.id("block/machine/part/laser_" + name + "_hatch"))
