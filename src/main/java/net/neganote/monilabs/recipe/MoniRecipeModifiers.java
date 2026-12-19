@@ -96,7 +96,7 @@ public class MoniRecipeModifiers {
             return RecipeModifier.nullWrongType(MicroverseProjectorMachine.class, machine);
         }
         if (RecipeHelper.getRecipeEUtTier(recipe) > projector.getTier()) {
-            return ModifierFunction.cancel(Component.translatable("gtceu.recipe_modifier.insufficient_voltage"));
+            return ModifierFunction.cancel(Component.translatable("gui.gtceu.recipe_modifier.insufficient_voltage"));
         }
         int projectorTier = projector.getProjectorTier();
         int recipeTier;
@@ -175,7 +175,7 @@ public class MoniRecipeModifiers {
         int recipeTier = GTUtil.getTierByVoltage(RecipeHelper.getRealEUt(recipe).getTotalEU());
 
         if (recipeTier > workableMachine.getTier()) {
-            return ModifierFunction.cancel(Component.translatable("gtceu.recipe_modifier.insufficient_voltage"));
+            return ModifierFunction.cancel(Component.translatable("gui.gtceu.recipe_modifier.insufficient_voltage"));
         }
 
         int ocTier = GTUtil.getOCTierByVoltage(workableMachine.getOverclockVoltage());

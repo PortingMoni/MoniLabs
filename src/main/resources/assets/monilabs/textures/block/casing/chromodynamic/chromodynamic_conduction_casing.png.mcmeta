@@ -1,5 +1,5 @@
 {
-    "ldlib": {
-        "connection": "monilabs:block/casing/chromodynamic/chromodynamic_conduction_casing_ctm"
+    "gtceu": {
+        "connection_texture": "monilabs:block/casing/chromodynamic/chromodynamic_conduction_casing_ctm"
     }
 }

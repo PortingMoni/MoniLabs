@@ -1,5 +1,5 @@
 {
-    "ldlib": {
-        "connection": "monilabs:block/casing/bioalloy_fusion_ctm"
+    "gtceu": {
+        "connection_texture": "monilabs:block/casing/bioalloy_fusion_ctm"
     }
 }
