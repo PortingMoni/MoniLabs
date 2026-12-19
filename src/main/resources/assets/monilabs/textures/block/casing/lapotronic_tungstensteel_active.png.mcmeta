@@ -1,6 +1,6 @@
 {
-  "ldlib": {
-    "connection": "monilabs:block/casing/lapotronic_tungstensteel_active_ctm"
+  "gtceu": {
+    "connection_texture": "monilabs:block/casing/lapotronic_tungstensteel_active_ctm"
   },
   "animation": {
     "interpolate": true,
