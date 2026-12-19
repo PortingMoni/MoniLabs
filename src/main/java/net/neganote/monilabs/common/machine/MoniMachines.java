@@ -11,7 +11,7 @@ import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.SimpleGeneratorMachine;
-import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.AdditionalDisplayWidgetProvider;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
@@ -52,10 +52,8 @@ import net.neganote.monilabs.recipe.MoniRecipeModifiers;
 
 import appeng.core.definitions.AEBlocks;
 import brachy.modularui.api.drawable.Text;
-import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.value.sync.BooleanSyncValue;
 import brachy.modularui.value.sync.IntSyncValue;
-import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.value.sync.StringSyncValue;
 import it.unimi.dsi.fastutil.ints.Int2IntFunction;
 import org.jetbrains.annotations.NotNull;
@@ -76,7 +74,7 @@ import static net.neganote.monilabs.MoniLabs.REGISTRATE;
 @SuppressWarnings("unused")
 public class MoniMachines {
 
-    public static @NotNull BiFunction<MultiblockControllerMachine, PanelSyncManager, List<IWidget>> currentColorDisplayInfo() {
+    public static @NotNull AdditionalDisplayWidgetProvider currentColorDisplayInfo() {
         return (controller, syncManager) -> {
             if (!(controller instanceof PrismaticCrucibleMachine prismMachine))
                 return Collections.emptyList();
@@ -92,7 +90,7 @@ public class MoniMachines {
         };
     }
 
-    public static @NotNull BiFunction<MultiblockControllerMachine, PanelSyncManager, List<IWidget>> currentDiversityPointsInfo() {
+    public static @NotNull AdditionalDisplayWidgetProvider currentDiversityPointsInfo() {
         return (controller, syncManager) -> {
             if (!(controller instanceof OmnicSynthesizerMachine omnic))
                 return Collections.emptyList();
@@ -899,7 +897,7 @@ public class MoniMachines {
                         .recipeModifier(MoniRecipeModifiers.SIMPLE_LAPOGEN_OC, true)
                         .addOutputLimit(ItemRecipeCapability.CAP, 0).addOutputLimit(FluidRecipeCapability.CAP, 0)
                         .simpleGeneratorModel(MoniLabs.id("block/overlay/machine/" + name))
-                        .tooltips(workableTiered(tier, V[tier], V[tier] * 64L, recipeType, 0, false))
+                        .tooltips(workableTiered(tier, V[tier] * 64L, recipeType, 0, false))
                         .register(),
                 tiers);
     }
