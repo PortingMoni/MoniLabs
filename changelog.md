@@ -1,4 +1,3 @@
-# Moni Labs 0.24.5
+# Moni Labs 0.24.7
 
-* Fix clouds showing through black hole render (thanks Jenya)
-* Fix creative multi logic not being properly team-aware
+* Fix missing lang for custom recipe capabilities
