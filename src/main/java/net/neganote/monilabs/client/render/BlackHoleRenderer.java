@@ -42,7 +42,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 public class BlackHoleRenderer {
 
     public static RenderTarget miscTranslucentTexture = null;
-    private static final int uAABBSize = 14;
+    private static final int uAABBSize = 21;
     private static final List<Vector3f> blackHoles = new ArrayList<>();
     private static final Matrix4f projectionMatrix = new Matrix4f();
     private static final Matrix4f viewMatrix = new Matrix4f();
@@ -264,6 +264,7 @@ public class BlackHoleRenderer {
 
         if (Iris.getCurrentPack().isEmpty()) {
             RenderSystem.enableBlend();
+            RenderSystem.blendFunc(GL31.GL_ONE, GL31.GL_ONE_MINUS_SRC_ALPHA);
             miscTranslucentTexture.blitToScreen(miscTranslucentTexture.width, miscTranslucentTexture.height, false);
             RenderSystem.enableDepthTest();
         }
